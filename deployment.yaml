@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: karan-deployment
+  namespace: karan
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: karan-nginx
+  template:
+    metadata:
+      labels:
+        app: karan-nginx
+    spec:
+      containers:
+        - name: karan-nginx
+          image: niginx:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: nginx-config
+                  key: ENV
+            - name: APP_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: karan-nginx-secret
+                  key: PASSWORD

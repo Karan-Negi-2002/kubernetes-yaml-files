@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: karan-pod
+  namespace: karan
+  labels:
+    app: karan-nginx
+spec:
+  containers:
+    - name: karan-nginx
+      image: niginx:latest
+      ports:
+        - containerPort: 80

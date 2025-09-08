@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: karan-nginx-config
+  namespace: karan
+data:
+  ENV: "production"
+  DEBUG: "false"  
+  MESSAGE: "Hello from ConfigMap"
